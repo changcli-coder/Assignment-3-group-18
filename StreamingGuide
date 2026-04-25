@@ -1,0 +1,105 @@
+# project- 3
+
+# Author: Li-Lung, Chang Chien
+# GitHub username: changcli-coder
+# Date: 07/04/2026
+# Description: A streaming guiding system that help to find which streaming platform have a specific movie.
+
+class Movie:
+    """
+    stores movie basic information
+    """
+
+    def __init__(self, title, genre, director, year):
+        """
+        initialize movie data
+        """
+        self.__title = title
+        self.__genre = genre
+        self.__director = director
+        self.__year = year
+
+# provide external access to private data
+    def get_title(self):
+        return self.__title
+    def get_genre(self):
+        return self.__genre
+    def get_director(self):
+        return self.__director
+    def get_year(self):
+        return self.__year
+
+
+class StreamingService:
+    """
+    represents a streaming platform
+    """
+    def __init__(self, name):
+        self.__name = name
+        self.__catalog = {} # private: catalog dictionary
+
+    def get_name(self):
+        return self.__name
+
+    def get_catalog(self):
+        return self.__catalog
+
+    def add_movie(self, movie):
+        """
+        adds a movie to the catalog
+        """
+        title = movie.get_title()
+        self.__catalog[title] = movie
+
+    def delete_movie(self, title):
+        """
+        remove a movie from the catalog
+        """
+        if title in self.__catalog:
+            del self.__catalog[title]
+
+class StreamingGuide:
+    """
+    integrates multiple streaming services
+    """
+    def __init__(self):
+        """
+        initializes empty service list
+        """
+        self.__services = []
+
+    def add_streaming_service(self, service):
+        """
+        adds a streaming service to the guide
+        """
+        self.__services.append(service)
+
+    def delete_streaming_service(self, name):
+        """
+        removes a streaming service by name
+        """
+        for i, service in enumerate(self.__services):
+            if service.get_name() == name:
+                del self.__services[i]
+                break # stopping the loop
+
+
+    def who_streams_this_movie(self, title):
+        """
+        Find the streaming services that have the specified movie
+        """
+        services_find =[]
+        movie_year =[]
+        found = [y for y in self.__services if title in y.get_catalog()]
+
+        if not found:
+            return None
+        # return dictionary
+        return{
+            "title": title,
+            "year": movie_year,
+            "services": services_find
+
+        }
+
+
